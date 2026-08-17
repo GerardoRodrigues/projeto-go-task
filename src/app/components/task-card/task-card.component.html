@@ -1,0 +1,37 @@
+<div class="p-3 bg-[#FAFAFA] rounded-xl cursor-grab flex flex-col gap-3">
+  <div class="flex justify-between gap-1">
+    <p class="font-bold" [title]="task.name">
+      {{
+        task.name.length < 13 ? task.name : (task.name | slice: 0 : 13) + "..."
+      }}
+    </p>
+    <img
+      class="cursor-pointer self-start"
+      src="images/icon-delete.svg"
+      alt="Delete"
+      (click)="onDeleteTask()"
+    />
+  </div>
+  <p class="font-light text-sm" [title]="task.description">
+    {{
+      task.description.length < 20
+        ? task.description
+        : (task.description | slice: 0 : 20) + "..."
+    }}
+  </p>
+  <div class="flex gap-1 items-center">
+    <img src="images/icon-comments.svg" alt="Comments" />
+    <p
+      class="text-[#2A89EF] text-xs font-semibold underline underline-offset-2 cursor-pointer"
+      (click)="openTaskCommentsModal()"
+    >
+      {{ task.comments.length }} Comentários
+    </p>
+    <p
+      class="text-[#2A89EF] text-xs font-semibold underline underline-offset-2 cursor-pointer ml-auto"
+      (click)="openEditTaskModal()"
+    >
+      Editar
+    </p>
+  </div>
+</div>

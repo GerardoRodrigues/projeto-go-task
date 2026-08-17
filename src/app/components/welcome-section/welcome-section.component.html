@@ -1,0 +1,25 @@
+<div
+  class="rounded-2xl bg-[#ECF4FE] flex flex-col gap-7 p-8 sm:flex-row-reverse sm:items-center sm:justify-between"
+>
+  <div>
+    <img src="images/icon-hand-coding.svg" alt="Coding" />
+  </div>
+  <div class="flex flex-col gap-4">
+    <div>
+      <h1 class="font-bold text-2xl">Bem vinda de volta, Jennie</h1>
+      <h3 class="text-[#374151] font-medium opacity-80">
+        Não se esqueça de atualizar as tarefas
+      </h3>
+    </div>
+    <div>
+      <button
+        class="bg-[#2A89EF] py-3 px-4 rounded-xl flex items-center gap-2 shadow-md shadow-[#2A89EF]/30 cursor-pointer active:translate-y-1 transition-transform duration-75"
+      >
+        <img src="images/icon-plus-circle.svg" alt="Plus" />
+        <span class="text-white" (click)="openNewTaskModal()"
+          >Criar uma tarefa</span
+        >
+      </button>
+    </div>
+  </div>
+</div>

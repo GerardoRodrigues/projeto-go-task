@@ -1,0 +1,70 @@
+<form
+  class="overflow-hidden rounded-xl bg-white"
+  [formGroup]="taskForm"
+  (ngSubmit)="submitForm()"
+>
+  <div class="flex gap-1 p-4">
+    <img src="images/icon-new-task.svg" alt="NewTask" />
+    <h1 class="font-semibold text-lg">
+      {{ _data.mode === "create" ? "Criar" : "Editar" }} tarefa
+    </h1>
+    <img
+      class="cursor-pointer ml-auto"
+      src="images/icon-close.svg"
+      alt="Close"
+      (click)="closeModal()"
+    />
+  </div>
+  <div class="p-4 border-y border-[#D1D5DB] flex flex-col gap-4">
+    <div>
+      <p class="font-semibold text-sm mb-2">Nome</p>
+      <input
+        class="w-full border border-[#D1D5DB] rounded-lg p-3 text-sm font-light text-[#89919F]"
+        type="text"
+        placeholder="Descreva o que deverá ser feito"
+        formControlName="name"
+      />
+      @if (taskForm.get("name")?.invalid && taskForm.get("name")?.touched) {
+        <p class="font-semibold text-sm text-red-500">
+          O campo é obrigatório e precisa ter no mínimo 5 caracteres
+        </p>
+      }
+    </div>
+
+    <div>
+      <p class="font-semibold text-sm mb-2">Descrição</p>
+      <input
+        class="w-full border border-[#D1D5DB] rounded-lg p-3 text-sm font-light text-[#89919F]"
+        type="text"
+        placeholder="Adicione uma descrição"
+        formControlName="description"
+      />
+      @if (
+        taskForm.get("description")?.invalid &&
+        taskForm.get("description")?.touched
+      ) {
+        <p class="font-semibold text-sm text-red-500">
+          O campo é obrigatório e precisa ter no mínimo 10 caracteres
+        </p>
+      }
+    </div>
+  </div>
+  <div class="flex justify-end gap-2 p-4">
+    <button
+      type="button"
+      class="font-semibold text-sm cursor-pointer bg-[#FAFAFA] rounded-xl px-4 py-3 active:translate-y-1 transition-transform duration-75"
+      (click)="closeModal()"
+    >
+      Cancelar
+    </button>
+    <button
+      type="submit"
+      class="{{
+        `font-semibold text-sm rounded-xl px-4 py-3 text-white ${taskForm.invalid ? 'bg-[#D1D5DB] cursor-not-allowed' : 'bg-[#2A89EF] cursor-pointer shadow-md shadow-[#2A89EF]/50 active:translate-y-1 transition-transform duration-75'}`
+      }}"
+      [disabled]="taskForm.invalid"
+    >
+      {{ _data.mode === "create" ? "Criar uma tarefa" : "Salvar alterações" }}
+    </button>
+  </div>
+</form>
