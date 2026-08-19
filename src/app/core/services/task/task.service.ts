@@ -1,11 +1,11 @@
-import { generateUniqueIdWithTimestamp } from './../../utils/generate-unique-id-with-timestamp';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, map, tap } from 'rxjs';
-import { ITask } from '../../interfaces/task.interface';
+import { ITask } from '../../../domain/tasks/interfaces/task.interface';
+import { TaskStatusEnum } from '../../../domain/tasks/enums/task-status.enum';
 import { ITaskFormControls } from '../../interfaces/task-form-controls.interface';
-import { TaskStatusEnum } from '../../enums/task-status.enum';
-import { TaskStatus } from '../../types/task-status.type';
-import { ICommentTask } from '../../interfaces/comment-task.interface';
+import { generateUniqueIdWithTimestamp } from '../../../shared/utils/generate-unique-id-with-timestamp';
+import { TaskStatus } from '../../../domain/tasks/types/task-status.type';
+import { ICommentTask } from '../../../domain/tasks/interfaces/comment-task.interface';
 
 @Injectable({
   providedIn: 'root',
